@@ -1,0 +1,82 @@
+{
+  "schema": "baysöz-limitproof/v1",
+  "attribution": "Baysöz Labs <baysozlabs@proton.me>",
+  "policy": {
+    "cpu_tolerance_percent": "5",
+    "memory_tolerance_bytes": 0,
+    "min_throttle_periods": 100,
+    "throttle_ratio_threshold": "0.05",
+    "require_cgroup_evidence": true,
+    "fail_on_oom_kill": true,
+    "require_pids_limit": false,
+    "memory_throttling_factor": null
+  },
+  "workloads": [
+    {
+      "id": "compose/cache",
+      "declared": {
+        "cpu_millis": 250,
+        "memory_bytes": 134217728,
+        "source": "compose.yaml:9"
+      },
+      "configured": null,
+      "enforced": {
+        "cpu_quota": 25000,
+        "cpu_period": 100000,
+        "memory_max": 134217728,
+        "nr_periods": 500,
+        "nr_throttled": 5,
+        "oom_kill": 0
+      }
+    },
+    {
+      "id": "docker/edge-agent",
+      "declared": {
+        "cpu_millis": 500,
+        "memory_bytes": 268435456,
+        "source": "inspect.json:4"
+      },
+      "configured": {
+        "cpu_millis": 500,
+        "memory_bytes": 268435456,
+        "pids_limit": 256
+      },
+      "enforced": {
+        "cpu_quota": 50000,
+        "cpu_period": 100000,
+        "memory_max": 268435456,
+        "pids_max": 256,
+        "nr_periods": 1000,
+        "nr_throttled": 180,
+        "oom_kill": 3,
+        "source": "cgroup/edge-agent"
+      }
+    },
+    {
+      "id": "k8s/payments/api",
+      "declared": {
+        "cpu_millis": 500,
+        "memory_bytes": 268435456,
+        "cpu_request_millis": 250,
+        "memory_request_bytes": 134217728,
+        "status_cpu_millis": null,
+        "status_memory_bytes": null,
+        "qos": "Burstable",
+        "source": "k8s.yaml:9"
+      },
+      "configured": {
+        "cpu_millis": 500,
+        "memory_bytes": 268435456
+      },
+      "enforced": {
+        "cpu_quota": 250000,
+        "cpu_period": 125000,
+        "memory_max": 268435456,
+        "nr_periods": 1000,
+        "nr_throttled": 10,
+        "oom_kill": 0,
+        "source": "cgroup/payments-api"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Baysöz Labs <baysozlabs@proton.me> — Kubernetes conformance fixture
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments
+spec:
+  template:
+    spec:
+      containers:
+        - name: api
+          resources:
+            limits:
+              cpu: "500m"
+              memory: 256Mi
+            requests:
+              cpu: 250m
+              memory: 128Mi
+      initContainers:
+        - name: migrate
+          resources:
+            limits:
+              cpu: "0.25"
+              memory: 64Mi
+status:
+  containerStatuses:
+    - name: api
+      resources:
+        limits:
+          cpu: 250m
+          memory: 256Mi
+---
+# Baysöz Labs <baysozlabs@proton.me> — unbounded diagnostic pod
+apiVersion: v1
+kind: Pod
+metadata:
+  name: diag
+spec:
+  containers:
+    - name: shell
+      resources: {}

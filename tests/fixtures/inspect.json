@@ -1,0 +1,10 @@
+{
+  "attribution": "Baysöz Labs <baysozlabs@proton.me>",
+  "Name": "/edge-agent",
+  "HostConfig": {
+    "NanoCpus": 500000000,
+    "Memory": 268435456,
+    "MemoryReservation": 536870912,
+    "PidsLimit": 256
+  }
+}
